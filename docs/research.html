@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>research</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#research-shortcuts-with-local-llms"
+id="toc-research-shortcuts-with-local-llms">Research Shortcuts with
+Local LLMs</a>
+<ul>
+<li><a href="#ai-powered-fact-retrieval"
+id="toc-ai-powered-fact-retrieval">AI-Powered Fact Retrieval</a></li>
+<li><a href="#research-workflow-for-nonfiction"
+id="toc-research-workflow-for-nonfiction">Research Workflow for
+Nonfiction</a>
+<ul>
+<li><a href="#example-researching-a-medieval-setting"
+id="toc-example-researching-a-medieval-setting">Example: Researching a
+Medieval Setting</a></li>
+</ul></li>
+<li><a href="#research-workflow-for-fiction"
+id="toc-research-workflow-for-fiction">Research Workflow for Fiction</a>
+<ul>
+<li><a href="#example-fantasy-world-building"
+id="toc-example-fantasy-world-building">Example: Fantasy
+World-Building</a></li>
+</ul></li>
+<li><a href="#canned-research-prompts"
+id="toc-canned-research-prompts">Canned Research Prompts</a></li>
+<li><a href="#privacy-and-fact-checking"
+id="toc-privacy-and-fact-checking">Privacy and Fact-Checking</a></li>
+<li><a href="#next-steps" id="toc-next-steps">Next Steps</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="research-shortcuts-with-local-llms">Research Shortcuts with
+Local LLMs</h1>
+<p>Writing often requires research — fact-checking, historical details,
+background context. Instead of spending hours deep-diving into Wikipedia
+rabbit holes, use your local LLM as a research accelerator. This section
+shows how.</p>
+<h2 id="ai-powered-fact-retrieval">AI-Powered Fact Retrieval</h2>
+<p>Your local LPM (Large Probabilistic Model) can surface facts quickly,
+but always verify. Here’s the pattern:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">write-prompt</span> research <span class="st">&quot;quantum computing history&quot;</span> <span class="kw">|</span> <span class="fu">head</span> <span class="at">-80</span></span></code></pre></div>
+<p>Typical output structure (from the research prompt template):</p>
+<ol type="1">
+<li><strong>Timeline</strong> — Key dates from invention to mainstream
+adoption</li>
+<li><strong>Major Figures</strong> — Who contributed what, and when</li>
+<li><strong>Current Consensus</strong> — What experts agree on
+today</li>
+<li><strong>Practical Implications</strong> — Why this matters for a
+general reader</li>
+<li><strong>Verification Flags</strong> — Facts marked “check
+source”</li>
+</ol>
+<blockquote>
+<p><strong>Important:</strong> Treat the LLM’s output as a first-pass
+draft. Verify any fact that appears in your final manuscript using
+primary sources. The LLM helps you find direction faster, not as a
+primary source.</p>
+</blockquote>
+<h2 id="research-workflow-for-nonfiction">Research Workflow for
+Nonfiction</h2>
+<ol type="1">
+<li><p><strong>Define your research question</strong> — Be specific.
+Instead of “climate change,” try “effects of permafrost melt on Arctic
+infrastructure by 2050.”</p></li>
+<li><p><strong>Run the research prompt</strong> — Use the
+<code>write-prompt research</code> command with your topic.</p></li>
+<li><p><strong>Extract and organize</strong> — Pull out the 3-5 most
+useful facts, quotes, or statistics.</p></li>
+<li><p><strong>Verify</strong> — Search the web or your sources for
+confirmation.</p></li>
+<li><p><strong>Cite as you go</strong> — Add placeholder citations so
+you can replace them with real sources later.</p></li>
+</ol>
+<h3 id="example-researching-a-medieval-setting">Example: Researching a
+Medieval Setting</h3>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">write-prompt</span> research <span class="st">&quot;medieval peasant daily life 13th century&quot;</span> <span class="kw">|</span> <span class="fu">head</span> <span class="at">-60</span></span></code></pre></div>
+<p>Sample output you might see:</p>
+<pre><code>Timeline: Peasant life in 13th-century Europe was governed by the agricultural calendar, with major festivals including Christmas, Easter, and local saint days.
+
+Major Figures: Not applicable — most peasants were illiterate and left no personal records. Historical records come from manor court rolls and church registries.
+
+Current Consensus: A typical peasant family lived in a one- or two-room wattle-and-daub house, kept livestock in a shared barn, and worked the lord&#39;s land for 2-3 days per week in addition to their own subsistence plots.
+
+Practical Implications: Understanding daily rhythms (dawn-to-dusk work, seasonal festivals) helps create authentic character behavior and plot constraints.
+
+Verification: Check British Museum records on 13th-century peasant housing and Domesday Book entries for landholding patterns.</code></pre>
+<h2 id="research-workflow-for-fiction">Research Workflow for
+Fiction</h2>
+<p>Fiction writers can use local LLMs to:</p>
+<ul>
+<li>Generate culture and naming conventions for fantasy worlds</li>
+<li>Research period-accurate weapons, clothing, or technology</li>
+<li>Create fictional but plausible scientific explanations (soft
+sci-fi)</li>
+<li>Brainstorm plot holes or inconsistencies in your own timeline</li>
+</ul>
+<h3 id="example-fantasy-world-building">Example: Fantasy
+World-Building</h3>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">write-prompt</span> research <span class="st">&quot;unique magic system with price&quot;</span> <span class="kw">|</span> <span class="fu">head</span> <span class="at">-50</span></span></code></pre></div>
+<p>Output might include:</p>
+<ul>
+<li>Magic that requires a physical sacrifice each time it’s used</li>
+<li>A cost that scales with power (more power = greater price)</li>
+<li>Social hierarchies based on who can afford the “price”</li>
+<li>Limitations that create dramatic tension</li>
+</ul>
+<h2 id="canned-research-prompts">Canned Research Prompts</h2>
+<p>Add these to
+<code>~/.ollama-writing/prompts/research_prompt.txt</code>:</p>
+<pre><code>Investigate [TOPIC] for a writing project. Provide: (1) a 3-paragraph overview suitable for a general reader, (2) 3-5 specific facts or statistics with source placeholders, (3) 2-3 common misconceptions to avoid, (4) practical applications or implications for a story or book chapter. Keep total output under 500 words. Format as markdown with sections: Overview, Key Facts, Misconceptions, Implications.</code></pre>
+<h2 id="privacy-and-fact-checking">Privacy and Fact-Checking</h2>
+<p>Everything stays on your machine. No research queries leak to third
+parties. However:</p>
+<ul>
+<li>LLMs can confidently hallucinate facts</li>
+<li>Always verify quotes, statistics, and historical claims</li>
+<li>Use the LLM to find direction, not as a certified source</li>
+<li>Mark uncertain facts with <code>[[NEEDS VERIFICATION]]</code> in
+your draft</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<p>Now that you’ve researched, let’s turn that material into other
+formats. <a href="docs/repurposing.md">Text Repurposing</a> shows how to
+transform research and outlines into blog posts, query letters, social
+media threads, and more.</p>
+</body>
+</html>

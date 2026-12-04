@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>prompt-libraries</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#prompt-libraries-for-writing-productivity"
+id="toc-prompt-libraries-for-writing-productivity">Prompt Libraries for
+Writing Productivity</a>
+<ul>
+<li><a href="#how-to-use-this-library"
+id="toc-how-to-use-this-library">How to Use This Library</a></li>
+<li><a href="#complete-prompt-collection"
+id="toc-complete-prompt-collection">Complete Prompt Collection</a>
+<ul>
+<li><a href="#outline_prompt.txt-book-outline-generation"
+id="toc-outline_prompt.txt-book-outline-generation"><code>outline_prompt.txt</code>
+— Book Outline Generation</a></li>
+<li><a href="#research_prompt.txt-research-acceleration"
+id="toc-research_prompt.txt-research-acceleration"><code>research_prompt.txt</code>
+— Research Acceleration</a></li>
+<li><a href="#twitter_thread_prompt.txt-social-media-adaptation"
+id="toc-twitter_thread_prompt.txt-social-media-adaptation"><code>twitter_thread_prompt.txt</code>
+— Social Media Adaptation</a></li>
+<li><a href="#query_letter_prompt.txt-agent-query-generation"
+id="toc-query_letter_prompt.txt-agent-query-generation"><code>query_letter_prompt.txt</code>
+— Agent Query Generation</a></li>
+<li><a href="#blog_post_prompt.txt-blog-adaptation"
+id="toc-blog_post_prompt.txt-blog-adaptation"><code>blog_post_prompt.txt</code>
+— Blog Adaptation</a></li>
+<li><a href="#blurb_prompt.txt-back-cover-blurb"
+id="toc-blurb_prompt.txt-back-cover-blurb"><code>blurb_prompt.txt</code>
+— Back-Cover Blurb</a></li>
+</ul></li>
+<li><a href="#prompt-management-tips"
+id="toc-prompt-management-tips">Prompt Management Tips</a>
+<ul>
+<li><a href="#keep-prompts-version-controlled"
+id="toc-keep-prompts-version-controlled">Keep Prompts
+Version-Controlled</a></li>
+<li><a href="#mix-and-match" id="toc-mix-and-match">Mix and
+Match</a></li>
+<li><a href="#prompt-debugging" id="toc-prompt-debugging">Prompt
+Debugging</a></li>
+<li><a href="#example-enhanced-outline-prompt-with-format-spec"
+id="toc-example-enhanced-outline-prompt-with-format-spec">Example:
+Enhanced Outline Prompt with Format Spec</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="prompt-libraries-for-writing-productivity">Prompt Libraries for
+Writing Productivity</h1>
+<p>All the prompts from this guide collected in one place for easy
+browsing, copying, and extension. Keep this file in
+<code>~/.ollama-writing/prompt-libraries.md</code> or split each prompt
+into its own <code>.txt</code> file in
+<code>~/.ollama-writing/prompts/</code>.</p>
+<h2 id="how-to-use-this-library">How to Use This Library</h2>
+<ol type="1">
+<li><strong>Copy</strong> any prompt template into your
+<code>~/.ollama-writing/prompts/</code> directory</li>
+<li><strong>Customize</strong> the bracketed placeholders
+(<code>[THIS]</code> → your specific text)</li>
+<li><strong>Run</strong> with your <code>write-prompt.sh</code> script:
+<code>write-prompt prompt-name</code></li>
+<li><strong>Iterate</strong> — adjust the prompt if the output isn’t
+quite right</li>
+</ol>
+<h2 id="complete-prompt-collection">Complete Prompt Collection</h2>
+<h3
+id="outline_prompt.txt-book-outline-generation"><code>outline_prompt.txt</code>
+— Book Outline Generation</h3>
+<pre><code>Create a detailed chapter-by-chapter outline for a [GENRE] novel titled &quot;[TITLE]&quot;. The story follows [PROTAGONIST], a [AGE]-year-old [PROFESSION/ROLE] with [KEY FLAW OR MOTIVATION]. Core conflict: [CONCISE CONFLICT DESCRIPTION]. Include:
+- 3-act structure beats mapped to chapter milestones
+- One-sentence summary for each chapter
+- Chapter-specific goals that advance the overall arc
+- One major plot twist per act
+
+Format the output as markdown with `## Chapter 1`, `## Chapter 2`, etc. Each chapter summary should be 1-2 sentences. Write in a brainstorming tone, not prose style.</code></pre>
+<h3
+id="research_prompt.txt-research-acceleration"><code>research_prompt.txt</code>
+— Research Acceleration</h3>
+<pre><code>Investigate [TOPIC] for a writing project. Provide:
+1. A 3-paragraph overview suitable for a general reader
+2. 3-5 specific facts or statistics, with source placeholders marked as [[SOURCE NEEDED]]
+3. 2-3 common misconceptions to avoid
+4. Practical implications or applications for a story or book chapter
+
+Total output: under 500 words. Format as markdown with sections: Overview, Key Facts, Misconceptions, Implications.</code></pre>
+<h3
+id="twitter_thread_prompt.txt-social-media-adaptation"><code>twitter_thread_prompt.txt</code>
+— Social Media Adaptation</h3>
+<pre><code>Turn this text into a Twitter thread (max 7 tweets). Extract the most punchiness, conflict, and emotional moments. Each tweet must be under 280 characters. Include 1-2 relevant hashtags per tweet. Output only the tweets, one per line, numbered 1-7. No commentary.
+
+Text to adapt:
+[SOURCE TEXT]</code></pre>
+<h3
+id="query_letter_prompt.txt-agent-query-generation"><code>query_letter_prompt.txt</code>
+— Agent Query Generation</h3>
+<pre><code>Write a query letter to a literary agent for [TITLE]. Include:
+1. A hook that captures the unique premise in one sentence
+2. A brief author bio: [AUTHOR NAME] is a [PROFESSION] based in [CITY], with previous publication in [PUBLICATIONS IF ANY]
+3. A 2-3 paragraph synopsis focusing on conflict, stakes, and what makes this project unique
+4. A professional closing thank-you
+
+Keep total letter under 400 words. Use a warm but professional tone. No genre clichés (no &quot;heart-pounding thriller&quot; unless it actually is).
+
+Manuscript premise: [PREMISE]
+Main conflict: [CONFLICT]
+Target agent type: [e.g., &quot;literary fiction&quot;, &quot;representation for debut authors&quot;]</code></pre>
+<h3
+id="blog_post_prompt.txt-blog-adaptation"><code>blog_post_prompt.txt</code>
+— Blog Adaptation</h3>
+<pre><code>Convert this chapter content into a blog post of 800-1000 words. The post should:
+1. Start with an engaging hook related to the chapter&#39;s core theme
+2. Use subheadings that match the chapter&#39;s structure
+3. Include a call-to-action or concluding reflection
+4. Be written in an accessible, friendly tone for a general audience
+5. Omit any copyrighted material; replace with original descriptions
+
+Output in markdown format. Chapter title: [TARGET TITLE]. Key points to include: [3-5 BULLET POINTS]. Target audience: [e.g., &quot;aspiring writers&quot;, &quot;tech professionals&quot;].
+
+Chapter outline:
+[CHAPTER OUTLINE OR SUMMARY]</code></pre>
+<h3 id="blurb_prompt.txt-back-cover-blurb"><code>blurb_prompt.txt</code>
+— Back-Cover Blurb</h3>
+<pre><code>Write a book blurb (back-cover copy) under 200 words. It must:
+1. Introduce the protagonist and their primary goal
+2. Establish the central conflict without spoilers
+3. Create curiosity and desire to read more
+4. End with a punchy line that captures the book&#39;s unique value
+5. No chapter summaries or cliffhangers
+
+Protagonist: [NAME], a [DESCRIPTION]
+Genre: [GENRE]
+Unique selling point: [WHAT MAKES THIS BOOK DIFFERENT FROM OTHERS IN THE GENRE]
+Tone: [e.g., &quot;darkly humorous&quot;, &quot;hopeful&quot;, &quot;tense thriller&quot;]</code></pre>
+<h2 id="prompt-management-tips">Prompt Management Tips</h2>
+<h3 id="keep-prompts-version-controlled">Keep Prompts
+Version-Controlled</h3>
+<p>If you use git for your writing projects, keep your prompt library in
+a <code>writing-prompts/</code> directory:</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> your-writing-project</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> writing-prompts</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> ~/.ollama-writing/prompts/<span class="pp">*</span> writing-prompts/</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add writing-prompts/</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Initial prompt library import&quot;</span></span></code></pre></div>
+<h3 id="mix-and-match">Mix and Match</h3>
+<p>Combine elements from different prompts. For example, use the
+<code>outline_prompt.txt</code> structure but with
+<code>research_prompt.txt</code>’s format requirements. The templates
+are starting points, not strict formats.</p>
+<h3 id="prompt-debugging">Prompt Debugging</h3>
+<p>If an LLM output isn’t useful:</p>
+<ol type="1">
+<li><strong>Shorten the prompt</strong> — Remove some requirements</li>
+<li><strong>Add examples</strong> — Include “Output format:” followed by
+a sample</li>
+<li><strong>Change the ordering</strong> — Put the most important
+instructions first</li>
+<li><strong>Specify the output format more precisely</strong> — “Output
+as JSON with fields:…,”Output as markdown with headings…”</li>
+</ol>
+<h3 id="example-enhanced-outline-prompt-with-format-spec">Example:
+Enhanced Outline Prompt with Format Spec</h3>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>Create a book outline using this exact markdown format. Start with a title header <span class="in">`# [TITLE]`</span>. Then add <span class="in">`## Act I`</span>, <span class="in">`## Act II`</span>, <span class="in">`## Act III`</span>. Under each act, list chapters as <span class="in">`### Chapter N: [CHAPTER TITLE]`</span> followed by a one-sentence goal. After the acts, add a <span class="in">`## Plot Twists`</span> section with 3 bullet points. No prose. Just markdown structure.</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>Protagonist: <span class="co">[</span><span class="ot">NAME</span><span class="co">]</span> wants <span class="co">[</span><span class="ot">GOAL</span><span class="co">]</span> but <span class="co">[</span><span class="ot">OBSTACLE</span><span class="co">]</span>.</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>Genre: <span class="co">[</span><span class="ot">GENRE</span><span class="co">]</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>Target length: <span class="co">[</span><span class="ot">CHAPTER COUNT</span><span class="co">]</span> chapters.</span></code></pre></div>
+</body>
+</html>

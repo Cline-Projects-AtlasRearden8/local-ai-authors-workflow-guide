@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>generation</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#outline-generation-and-prompt-libraries"
+id="toc-outline-generation-and-prompt-libraries">Outline Generation and
+Prompt Libraries</a>
+<ul>
+<li><a href="#generating-a-book-outline"
+id="toc-generating-a-book-outline">Generating a Book Outline</a></li>
+<li><a href="#prompt-libraries-for-writing-productivity"
+id="toc-prompt-libraries-for-writing-productivity">Prompt Libraries for
+Writing Productivity</a>
+<ul>
+<li><a href="#outline_prompt.txt"
+id="toc-outline_prompt.txt"><code>outline_prompt.txt</code></a></li>
+<li><a href="#research_prompt.txt"
+id="toc-research_prompt.txt"><code>research_prompt.txt</code></a></li>
+<li><a href="#repurpose_prompt.txt"
+id="toc-repurpose_prompt.txt"><code>repurpose_prompt.txt</code></a></li>
+</ul></li>
+<li><a href="#quick-start-prompt-commands"
+id="toc-quick-start-prompt-commands">Quick-Start Prompt
+Commands</a></li>
+<li><a href="#testing-your-outline-generation"
+id="toc-testing-your-outline-generation">Testing Your Outline
+Generation</a></li>
+<li><a href="#privacy-note" id="toc-privacy-note">Privacy Note</a></li>
+<li><a href="#next-steps" id="toc-next-steps">Next Steps</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="outline-generation-and-prompt-libraries">Outline Generation and
+Prompt Libraries</h1>
+<p>Your local LLM is installed. Now let’s put it to work for writing
+productivity. This section covers outline generation, research
+shortcuts, and prompt libraries you can use immediately.</p>
+<h2 id="generating-a-book-outline">Generating a Book Outline</h2>
+<p>The simplest way to start is with a structured prompt. Here’s a
+copy-paste prompt that works with Llama 3.1, Phi-3, and Mistral:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> run llama3.1:8b <span class="st">&quot;Create a detailed chapter-by-chapter outline for a [GENRE] novel titled &#39;[TITLE]&#39;. The story follows [PROTAGONIST], a [PROFESSION/PERSONALITY] who [CORE CONFLICT]. Include 3-act structure beats, chapter goals for each chapter, and one-sentence summaries. Write in a tone suitable for plot brainstorming, not prose style.&quot;</span></span></code></pre></div>
+<p>Replace the bracketed placeholders and run. You’ll get a structured
+outline you can edit, expand, or use as a scaffold.</p>
+<h2 id="prompt-libraries-for-writing-productivity">Prompt Libraries for
+Writing Productivity</h2>
+<p>Keep a collection of prompts in
+<code>~/.ollama-writing/prompts/</code> for one-liner invocation. Here’s
+a starter library:</p>
+<h3 id="outline_prompt.txt"><code>outline_prompt.txt</code></h3>
+<pre><code>Create a [ACT] act outline for a [GENRE] novel. Protagonist: [NAME], a [AGE]-year-old [PROFESSION] with [FLAW]. Core conflict: [CONFLICT]. Include chapter beats, character arc milestones, and a hook for each chapter. Format as markdown with ## Chapter 1, ## Chapter 2, etc.</code></pre>
+<h3 id="research_prompt.txt"><code>research_prompt.txt</code></h3>
+<pre><code>Summarize the key facts about [TOPIC] for a nonfiction book chapter. Focus on: (1) historical timeline, (2) major figures/contributions, (3) current consensus/debates, (4) practical implications for a general reader. Cite sources plausibly and mark which facts need verification. Keep under 400 words.</code></pre>
+<h3 id="repurpose_prompt.txt"><code>repurpose_prompt.txt</code></h3>
+<pre><code>Rewrite this [TARGET FORMAT] from the provided source text. Source: [TEXT]. Target format: [e.g., &quot;social media thread&quot;, &quot;email newsletter&quot;, &quot;book blurb&quot;, &quot;video script&quot;]. Maintain the core message and key points. Adapt tone for the target format. Output only the rewritten text, no commentary.</code></pre>
+<h2 id="quick-start-prompt-commands">Quick-Start Prompt Commands</h2>
+<p>Save these in a shell script for instant access:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># write-prompt.sh - Run a prompt from the library</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="va">PROMPT_FILE</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/.ollama-writing/prompts/</span><span class="va">$1</span><span class="st">.txt&quot;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="bu">[</span> <span class="ot">!</span> <span class="ot">-f</span> <span class="st">&quot;</span><span class="va">$PROMPT_FILE</span><span class="st">&quot;</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="st">&quot;Prompt not found: </span><span class="va">$1</span><span class="st">&quot;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="st">&quot;Available prompts: </span><span class="va">$(</span><span class="fu">ls</span> <span class="va">$HOME</span>/.ollama-writing/prompts/ <span class="dv">2</span><span class="op">&gt;</span>/dev/null <span class="kw">||</span> <span class="bu">echo</span> <span class="st">&#39;none&#39;</span><span class="va">)</span><span class="st">&quot;</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="bu">exit</span> 1</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="va">PROMPT</span><span class="op">=</span><span class="va">$(</span><span class="fu">cat</span> <span class="st">&quot;</span><span class="va">$PROMPT_FILE</span><span class="st">&quot;</span><span class="va">)</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Use the first installed model as default; override with $2 if given</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="va">MODEL</span><span class="op">=</span><span class="st">&quot;</span><span class="va">${2</span><span class="op">:-</span>llama3.1:8b<span class="va">}</span><span class="st">&quot;</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> run <span class="st">&quot;</span><span class="va">$MODEL</span><span class="st">&quot;</span> <span class="st">&quot;</span><span class="va">$PROMPT</span><span class="st">&quot;</span></span></code></pre></div>
+<p>Make it executable:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> +x ~/write-prompt.sh</span></code></pre></div>
+<p>Then use it:</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">write-prompt</span> outline</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="ex">write-prompt</span> research</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="ex">write-prompt</span> repurpose</span></code></pre></div>
+<h2 id="testing-your-outline-generation">Testing Your Outline
+Generation</h2>
+<p>Let’s verify the outline prompt works end-to-end:</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">write-prompt</span> outline <span class="st">&quot;Science Fiction&quot;</span> <span class="st">&quot;Ara&quot;</span> <span class="st">&quot;a rogue pilot&quot;</span> <span class="st">&quot;searching for a lost planet&quot;</span></span></code></pre></div>
+<p>Expected output: A markdown-formatted outline with chapters, acts,
+and beat notes.</p>
+<h2 id="privacy-note">Privacy Note</h2>
+<p>All prompt processing stays on your machine. No text leaves your
+device. Your outlines, research summaries, and rewritten text are yours
+alone.</p>
+<h2 id="next-steps">Next Steps</h2>
+<p>Moving from outlines to drafts: <a href="docs/repurposing.md">Text
+Repurposing</a> shows how to transform your outline into blog posts,
+social media, query letters, and more.</p>
+</body>
+</html>
